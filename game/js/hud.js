@@ -62,11 +62,14 @@ export function drawHud(ctx, s, t, muted) {
 }
 
 function modalShell(ctx, title, subtitle) {
-  ctx.fillStyle = 'rgba(2,10,16,.66)'; ctx.fillRect(0, 56, 1280, 584);
+  ctx.fillStyle = 'rgba(2,10,16,.55)'; ctx.fillRect(0, 56, 1280, 584);
+  const glow = ctx.createRadialGradient(640, 339, 60, 640, 339, 430);
+  glow.addColorStop(0, 'rgba(255,209,102,.28)'); glow.addColorStop(1, 'rgba(255,209,102,0)');
+  ctx.fillStyle = glow; ctx.fillRect(200, 56, 880, 584);
   const g = ctx.createLinearGradient(0, 118, 0, 560);
-  g.addColorStop(0, '#1d3d4f'); g.addColorStop(1, '#0f2836');
+  g.addColorStop(0, '#2b5468'); g.addColorStop(1, '#173a4c');
   ctx.fillStyle = g; rr(ctx, 400, 118, 480, 442, 18); ctx.fill();
-  ctx.strokeStyle = '#c9973f'; ctx.lineWidth = 3; rr(ctx, 400, 118, 480, 442, 18); ctx.stroke();
+  ctx.strokeStyle = '#e8b64c'; ctx.lineWidth = 3.5; rr(ctx, 400, 118, 480, 442, 18); ctx.stroke();
   ctx.fillStyle = '#ffe9bd'; ctx.font = '700 30px Georgia, serif'; ctx.textAlign = 'center';
   ctx.fillText(title, 640, 172);
   ctx.fillStyle = '#9fc3d4'; ctx.font = '16px Georgia, serif'; ctx.textAlign = 'center';
@@ -92,10 +95,11 @@ export function drawKeypadModal(ctx, s) {
   ctx.fillStyle = '#8ff0a4'; ctx.font = '700 40px monospace'; ctx.textAlign = 'center';
   ctx.fillText((s.keypadEntry + '····').slice(0, 4).split('').join(' '), 640, 276);
   for (const k of KEYPAD_KEYS) {
-    ctx.fillStyle = k.label === 'C' ? '#4a1f24' : '#274b5c';
+    ctx.fillStyle = k.label === 'C' ? '#6e2a33' : '#35657c';
     rr(ctx, k.x, k.y, k.w, k.h, 10); ctx.fill();
-    ctx.strokeStyle = 'rgba(201,151,63,.7)'; ctx.lineWidth = 1.5; rr(ctx, k.x, k.y, k.w, k.h, 10); ctx.stroke();
-    ctx.fillStyle = '#f3e5c3'; ctx.font = '700 24px Georgia, serif';
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(k.x + 4, k.y + 3, k.w - 8, 5);
+    ctx.strokeStyle = 'rgba(232,182,76,.9)'; ctx.lineWidth = 1.8; rr(ctx, k.x, k.y, k.w, k.h, 10); ctx.stroke();
+    ctx.fillStyle = '#fff6da'; ctx.font = '700 25px Georgia, serif';
     ctx.fillText(k.label, k.x + k.w / 2, k.y + 32);
   }
   ctx.fillStyle = '#9fc3d4'; ctx.font = '14.5px Georgia, serif';
@@ -105,9 +109,12 @@ export function drawKeypadModal(ctx, s) {
 export function drawDialModal(ctx, s) {
   modalShell(ctx, 'LOCKER — 3 DIALS', 'Click a dial to turn it. The painting reads the order, left to right.');
   DIAL_BOXES.forEach((b, i) => {
-    ctx.fillStyle = '#0f2836'; rr(ctx, b.x, b.y, b.w, b.h, 14); ctx.fill();
-    ctx.strokeStyle = '#c9973f'; ctx.lineWidth = 2.5; rr(ctx, b.x, b.y, b.w, b.h, 14); ctx.stroke();
-    drawSymbol(ctx, s.dials[i], b.x + b.w / 2, b.y + 48, 27, '#ffd166');
+    ctx.fillStyle = '#173a4c'; rr(ctx, b.x, b.y, b.w, b.h, 14); ctx.fill();
+    ctx.strokeStyle = '#e8b64c'; ctx.lineWidth = 3; rr(ctx, b.x, b.y, b.w, b.h, 14); ctx.stroke();
+    const dg = ctx.createRadialGradient(b.x + b.w / 2, b.y + 48, 6, b.x + b.w / 2, b.y + 48, 52);
+    dg.addColorStop(0, 'rgba(255,209,102,.35)'); dg.addColorStop(1, 'rgba(255,209,102,0)');
+    ctx.fillStyle = dg; ctx.fillRect(b.x, b.y, b.w, b.h);
+    drawSymbol(ctx, s.dials[i], b.x + b.w / 2, b.y + 48, 29, '#ffd166');
     ctx.fillStyle = '#f3e5c3'; ctx.font = '700 16px Georgia, serif'; ctx.textAlign = 'center';
     ctx.fillText(s.dials[i].toUpperCase(), b.x + b.w / 2, b.y + 100);
     ctx.fillStyle = '#9fc3d4'; ctx.font = '18px Georgia, serif';
